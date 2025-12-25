@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Панель управления Суши-баром. Управление сотрудниками, меню и заказами.">
+    <title>Суши-бар | Панель управления</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Сайдбар -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-fish"></i>
+                    <span>Суши-бар</span>
+                </a>
+                <p class="user-role">Администратор</p>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="dashboard.html" class="active">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Дашборд</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" data-section="employees">
+                            <i class="fas fa-users"></i>
+                            <span>Сотрудники</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" data-section="menu">
+                            <i class="fas fa-utensils"></i>
+                            <span>Меню</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" data-section="orders">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Заказы</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" data-section="products">
+                            <i class="fas fa-box"></i>
+                            <span>Продукты</span>
+                        </a>
+                    </li>
+                    <li class="divider"></li>
+                    <li>
+                        <a href="index.html">
+                            <i class="fas fa-home"></i>
+                            <span>На сайт</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="auth.html" id="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Выйти</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Версия 1.0.0</p>
+            </div>
+        </aside>
+
+        <!-- Основной контент -->
+        <main class="dashboard-content">
+            <!-- Шапка -->
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <h1>Панель управления</h1>
+                    <p class="welcome-message">Добро пожаловать, <span id="user-name">Администратор</span>!</p>
+                </div>
+                <div class="header-right">
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Статистика -->
+            <section class="stats-section">
+                <h2>Общая статистика</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon orders">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-orders">0</h3>
+                            <p>Заказов сегодня</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon revenue">
+                            <i class="fas fa-ruble-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-revenue">0 ₽</h3>
+                            <p>Выручка сегодня</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon employees">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-employees">0</h3>
+                            <p>Сотрудников</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon menu">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="total-menu-items">0</h3>
+                            <p>Позиций в меню</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Секция управления (динамически меняется) -->
+            <section class="management-section">
+                <div class="section-header">
+                    <h2 id="section-title">Управление сотрудниками</h2>
+                    <button class="btn btn-primary" id="add-new-btn">
+                        <i class="fas fa-plus"></i> Добавить нового
+                    </button>
+                </div>
+
+                <!-- Таблица/список данных -->
+                <div class="data-table-container">
+                    <div class="table-controls">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="search-input" placeholder="Поиск...">
+                        </div>
+                        <div class="table-actions">
+                            <button class="btn btn-outline" id="refresh-btn">
+                                <i class="fas fa-sync-alt"></i> Обновить
+                            </button>
+                            <button class="btn btn-outline" id="export-btn">
+                                <i class="fas fa-download"></i> Экспорт
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table" id="data-table">
+                            <!-- Данные загружаются динамически -->
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Имя</th>
+                                    <th>Должность</th>
+                                    <th>Телефон</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <!-- Данные загружаются динамически -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer">
+                        <div class="pagination">
+                            <button class="page-btn" id="prev-page" disabled>
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <span id="page-info">Страница 1 из 1</span>
+                            <button class="page-btn" id="next-page" disabled>
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="items-per-page">
+                            <label>Показывать:</label>
+                            <select id="items-per-page">
+                                <option value="10">10</option>
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Модальное окно для добавления/редактирования -->
+    <div class="modal" id="crud-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Добавить сотрудника</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="crud-form">
+                    <!-- Форма динамически меняется в зависимости от типа данных -->
+                    <div id="form-fields">
+                        <!-- Поля загружаются динамически -->
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="cancel-btn">Отмена</button>
+                        <button type="submit" class="btn btn-primary" id="submit-btn">Сохранить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification"></div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

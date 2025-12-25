@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Суши-бар - лучшие суши и роллы в городе. Закажите онлайн с доставкой на дом.">
+    <meta name="keywords" content="суши, роллы, доставка, японская кухня, суши-бар">
+    <meta name="author" content="Суши-бар команда">
+    <meta property="og:title" content="Суши-бар - Доставка суши">
+    <meta property="og:description" content="Свежие суши и роллы с доставкой на дом">
+    <meta property="og:image" content="/assets/logo.png">
+    <meta property="og:url" content="https://sushibar.example.com">
+    <title>Суши-бар | Главная</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="assets/iconka.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-fish"></i>
+                <span>Суши-бар</span>
+            </a>
+            <button class="menu-toggle" aria-label="Открыть меню">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="data.html"><i class="fas fa-utensils"></i> Меню</a></li>
+                <li><a href="auth.html" id="auth-link"><i class="fas fa-user"></i> Войти</a></li>
+                <li style="display: none;"><a href="dashboard.html" id="dashboard-link"><i class="fas fa-tachometer-alt"></i> Панель</a></li>
+                <li id="user-menu" style="display: none;">
+                    <div class="user-dropdown">
+                        <button class="user-btn" id="user-dropdown-btn">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="user-name-display"></span>
+                            <i class="fas fa-caret-down"></i>
+                        </button>
+                        <div class="dropdown-menu" id="user-dropdown-menu">
+                            <a href="profile.html" class="dropdown-item">
+                                <i class="fas fa-user"></i> Профиль
+                            </a>
+                            <a href="orders.html" class="dropdown-item">
+                                <i class="fas fa-shopping-bag"></i> Мои заказы
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <button class="dropdown-item logout-btn" id="logout-btn-nav">
+                                <i class="fas fa-sign-out-alt"></i> Выйти
+                            </button>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Герой-секция -->
+    <header class="hero" style="
+        background-image: url('assets/background.png');
+        background-size: cover;
+        background-position: center;
+        color: #fff; /* Белый цвет текста, если фон темный */
+    ">
+        <div class="container">
+            <h1>Добро пожаловать в Суши-бар</h1>
+            <p>Свежие ингредиенты, искусные повара и неповторимый вкус</p>
+            <a href="data.html" class="btn btn-primary">Посмотреть меню</a>
+            <a href="auth.html" class="btn btn-secondary">Зарегистрироваться</a>
+        </div>
+    </header>
+
+    <!-- Особенности -->
+    <section class="features">
+        <div class="container">
+            <h2>Почему выбирают нас</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-shipping-fast"></i>
+                    <h3>Быстрая доставка</h3>
+                    <p>Доставка за 60 минут или суши бесплатно</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Свежие продукты</h3>
+                    <p>Ежедневная поставка свежей рыбы и овощей</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-award"></i>
+                    <h3>Высокое качество</h3>
+                    <p>Лучшие повара с многолетним опытом</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-percent"></i>
+                    <h3>Акции и скидки</h3>
+                    <p>Регулярные акции для постоянных клиентов</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Популярные блюда -->
+    <section class="popular-dishes">
+        <div class="container">
+            <h2>Популярные блюда</h2>
+            <div class="dishes-grid" id="popular-dishes">
+                <!-- Динамически загружаемые блюда -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-fish"></i> Суши-бар</h3>
+                    <p>Лучшие суши в городе с 2015 года</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> ул. Сушичная, 15</p>
+                    <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+                    <p><i class="fas fa-envelope"></i> info@sushibar.ru</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Часы работы</h3>
+                    <p>Пн-Чт: 10:00 - 23:00</p>
+                    <p>Пт-Сб: 10:00 - 00:00</p>
+                    <p>Вс: 11:00 - 22:00</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Суши-бар. Все права защищены.</p>
+                <p>Сделано с <i class="fas fa-heart"></i> для любителей суши</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Уведомления -->
+    <div id="notification" class="notification"></div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
